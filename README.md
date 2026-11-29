@@ -3,7 +3,7 @@
 
 A full-stack social media application built with React, Node.js, Express, and MongoDB. Users can share posts, interact through comments and polls, explore content, and search for users and posts.
 
-**[Live Demo](https://3w-social-app-three.vercel.app/signup)** · **[GitHub Repository](https://github.com/SibgatOfficial/3w-social-app)**
+**[Live Demo](https://3w-social-app-three.vercel.app)** · **[GitHub Repository](https://github.com/SibgatOfficial/3w-social-app)**
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
