@@ -1,249 +1,145 @@
 
-# 3W Social App
+# 3W Social — Full-Stack Social Platform
 
-A full-stack social media platform built with React, Express, and MongoDB. Supports authentication, text/image/poll posts, nested comments, global search, infinite scrolling, and image uploads.
+A full-stack social media application built with React, Node.js, Express, and MongoDB. Users can share posts, interact through comments and polls, explore content, and search for users and posts.
+
+**[Live Demo](https://3w-social-app-three.vercel.app/signup)** · **[GitHub Repository](https://github.com/SibgatOfficial/3w-social-app)**
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
-![Material UI](https://img.shields.io/badge/Material_UI-7-007FFF?logo=mui&logoColor=white)
-![Cloudinary](https://img.shields.io/badge/Cloudinary-Uploads-3448C5?logo=cloudinary&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![Material UI](https://img.shields.io/badge/Material_UI-007FFF?logo=mui&logoColor=white)
 
 ## Overview
 
-3W Social App is a full-stack social platform where users can create accounts, publish text, image, or poll posts, like content, comment with nested replies, vote on polls, and search across users and posts.
+3W Social is a social platform designed around content sharing and user interaction. It supports multiple post formats, nested discussions, interactive polls, user profiles, and global search.
 
-The application follows a frontend/backend architecture:
-
-- **Frontend:** React and Vite single-page application.
-- **Backend:** Express REST API with JWT authentication.
-- **Database:** MongoDB with Mongoose.
-- **Image Storage:** Cloudinary.
-
-The project focuses on practical engineering challenges, including nested comment tree reconstruction, poll voting, debounced search, pagination, authentication middleware, and denormalized author data.
+The application uses a React frontend communicating with a REST API built using Express and MongoDB. Authentication is handled using JSON Web Tokens, while Cloudinary is used for image storage.
 
 ## Features
 
-### Authentication
-- User signup and login.
-- Password hashing using bcrypt.
-- JWT authentication with 7-day expiration.
-- Axios interceptors for automatic token attachment.
-- Automatic logout on unauthorized responses.
-- Debounced username availability checking.
-
-### Posts
-- Create text, image, and poll posts.
-- Paginated feed with infinite scrolling.
-- Scroll position preservation.
-- Like and unlike posts.
-- Delete your own posts.
-- Report posts.
-
-### Comments
-- Nested replies up to three levels deep.
-- Flat comment storage using `parentId`.
-- Client-side comment tree reconstruction.
-- Author-only comment deletion.
-- Username mentions.
-- Paginated comments and replies.
-
-### Polls
-- Two to four poll options.
-- Poll durations of 24 hours, 3 days, or 7 days.
-- One vote per user enforced on the server.
-- Vote result visualization.
-- Countdown timer.
-
-### Search
-- Global search across users and posts.
-- Debounced search with a 300ms delay.
-- Regex injection protection.
-- Keyboard navigation using Enter and Escape.
-- User-specific feed navigation.
-- Direct navigation to post details.
-
-### Profiles
-- Update display name and avatar.
-- Cascade profile changes to existing posts and comments.
-- Fallback avatars using boring-avatars.
+- **Authentication** — User registration, login, password hashing, JWT authentication, and protected routes.
+- **Posts** — Create text, image, and poll posts; like, delete, and report content.
+- **Comments** — Nested replies with a maximum depth of three levels, mentions, and comment deletion.
+- **Polls** — Multiple options, configurable durations, vote tracking, and live result visualization.
+- **Infinite Scrolling** — Paginated feed with automatic loading using `IntersectionObserver`.
+- **Global Search** — Debounced search across users and posts with keyboard navigation.
+- **Profiles** — Update display names and avatars, with profile changes propagated to existing content.
+- **Responsive UI** — Component-based interface built using React and Material UI.
 
 ## Tech Stack
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| React 19 | Frontend UI |
-| Vite 8 | Development server and build tool |
-| React Router 7 | Client-side routing |
-| Material UI 7 | UI components |
-| Emotion | Styling |
-| Axios | HTTP client |
-| Node.js | Backend runtime |
-| Express 5 | REST API |
-| MongoDB | Database |
-| Mongoose 9 | ODM |
-| JWT | Authentication |
-| bcryptjs | Password hashing |
-| Cloudinary | Image storage |
-| boring-avatars | Avatar generation |
-| Nodemon | Backend development |
-| ESLint | Code linting |
-| dotenv | Environment configuration |
+| Frontend | React 19, Vite 8 |
+| Routing | React Router 7 |
+| UI | Material UI 7, Emotion |
+| HTTP | Axios |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB, Mongoose 9 |
+| Authentication | JWT, bcryptjs |
+| Image Storage | Cloudinary |
+| Development | ESLint, Nodemon, dotenv |
 
 ## Architecture
 
 ```text
-                    ┌──────────────────────┐
-                    │      React App       │
-                    │   React + Vite       │
-                    └──────────┬───────────┘
-                               │
-                    ┌──────────▼───────────┐
-                    │    Axios Client      │
-                    │ JWT Interceptors     │
-                    └──────────┬───────────┘
-                               │
-                         HTTP / JSON
-                               │
-                    ┌──────────▼───────────┐
-                    │    Express API       │
-                    │ Authentication       │
-                    │ Routes & Middleware  │
-                    └──────────┬───────────┘
-                               │
-                    ┌──────────▼───────────┐
-                    │     Mongoose         │
-                    │   User & Post        │
-                    │      Models          │
-                    └──────────┬───────────┘
-                               │
-                    ┌──────────▼───────────┐
-                    │     MongoDB          │
-                    └──────────────────────┘
+┌──────────────────────────────┐
+│        React Frontend       │
+│  Pages · Components · State  │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│       Axios HTTP Client     │
+│    JWT Request Interceptor  │
+└──────────────┬───────────────┘
+               │ REST API
+               ▼
+┌──────────────────────────────┐
+│       Express Backend       │
+│      Routes · Middleware     │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│      Mongoose Models        │
+│       User · Post           │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│          MongoDB             │
+└──────────────────────────────┘
 
-                    ┌──────────────────────┐
-                    │     Cloudinary       │
-                    │   Image Storage      │
-                    └──────────────────────┘
+Images ──────────────────────► Cloudinary
 ```
 
-### Key Data Flows
+## Engineering Highlights
 
-**Authentication**
-1. User submits credentials.
-2. Backend validates credentials using bcrypt.
-3. Backend returns a JWT.
-4. Frontend stores the token in localStorage.
-5. Axios automatically attaches the token to authenticated requests.
+### Nested Comment Tree Reconstruction
 
-**Feed**
-1. Frontend requests a page of posts.
-2. Backend returns paginated results.
-3. Frontend stores results in React state.
-4. IntersectionObserver triggers subsequent page requests.
+Comments and replies are stored using a flat structure with parent references instead of deeply nested documents. The frontend reconstructs the hierarchy using a Map-based approach and renders replies recursively.
 
-**Image Upload**
-1. Browser uploads an image directly to Cloudinary.
-2. Cloudinary returns the image URL.
-3. Frontend sends the URL to the backend.
-4. Backend stores the URL in MongoDB.
+### Poll Vote Integrity
 
-**Nested Comments**
-1. Comments and replies are stored in a flat structure.
-2. Each reply references its parent using `parentId`.
-3. Frontend reconstructs the nested comment tree.
-4. The tree is rendered recursively.
+The backend prevents users from voting multiple times in the same poll by removing their existing vote before recording their new selection.
 
-## Data Models
+### Debounced Search
 
-### User
+Search requests are triggered after a 300ms delay to reduce unnecessary network requests. Stale-response protection prevents outdated results from overwriting newer search results.
 
-```js
-{
-  username: String,
-  email: String,
-  password: String,
-  name: String,
-  avatar: String,
-  following: [String]
-}
+### Denormalized User Data
+
+Author names and avatars are stored alongside posts and comments to reduce additional database lookups during feed rendering. Profile updates propagate changes to existing content.
+
+### Authentication Interceptors
+
+Axios interceptors automatically attach JWT tokens to authenticated requests and handle unauthorized responses centrally.
+
+### Infinite Scrolling
+
+The feed uses pagination combined with `IntersectionObserver` to load additional posts as the user scrolls, avoiding the need to load the entire feed at once.
+
+## Project Structure
+
+```text
+3w-social-app/
+├── backend/
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   ├── models/
+│   │   ├── User.js
+│   │   └── Post.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── postRoutes.js
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+│
+└── README.md
 ```
-
-### Post
-
-```js
-{
-  username: String,
-  name: String,
-  avatar: String,
-  text: String,
-  image: String,
-  likes: [String],
-
-  comments: [{
-    username: String,
-    name: String,
-    avatar: String,
-    text: String,
-    createdAt: Date,
-    replies: [{
-      username: String,
-      name: String,
-      avatar: String,
-      text: String,
-      replyTo: String,
-      parentId: String,
-      createdAt: Date
-    }]
-  }],
-
-  poll: {
-    question: String,
-    options: [{
-      text: String,
-      votes: [String]
-    }],
-    endsAt: Date
-  },
-
-  reports: [String]
-}
-```
-
-## API Reference
-
-### Authentication — `/api/auth`
-
-| Method | Endpoint | Authentication | Description |
-|---|---|---|---|
-| GET | `/me` | Required | Get current authenticated user |
-| GET | `/check-username/:username` | No | Check username availability |
-| PUT | `/profile` | Required | Update profile |
-| POST | `/signup` | No | Create account |
-| POST | `/login` | No | Authenticate user |
-
-### Posts — `/api/posts`
-
-| Method | Endpoint | Authentication | Description |
-|---|---|---|---|
-| GET | `/search?q=` | No | Search users and posts |
-| POST | `/` | Required | Create post |
-| GET | `/` | No | Get paginated feed |
-| GET | `/:id` | No | Get a single post |
-| POST | `/:id/like` | Required | Toggle like |
-| POST | `/:id/vote` | Required | Vote on poll |
-| POST | `/:id/comments` | Required | Add comment or reply |
 
 ## Getting Started
 
 ### Prerequisites
 
 - Node.js 18+
-- MongoDB Atlas or local MongoDB installation
+- MongoDB Atlas or local MongoDB
 - Cloudinary account
 
-### 1. Clone the Repository
+### Installation
 
 ```bash
 git clone https://github.com/SibgatOfficial/3w-social-app.git
@@ -251,19 +147,18 @@ git clone https://github.com/SibgatOfficial/3w-social-app.git
 cd 3w-social-app
 ```
 
-### 2. Backend Setup
+### Backend
 
 ```bash
 cd backend
-
 npm install
 ```
 
-Create a `.env` file inside the `backend` directory:
+Create `backend/.env`:
 
 ```env
-MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/3w
-JWT_SECRET=your_long_random_secret
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
 PORT=5000
 ```
 
@@ -273,34 +168,21 @@ Start the backend:
 npm run dev
 ```
 
-Or run it without Nodemon:
-
-```bash
-npm start
-```
-
-The backend runs at:
-
-```text
-http://localhost:5000
-```
-
-### 3. Frontend Setup
+### Frontend
 
 Open another terminal:
 
 ```bash
 cd frontend
-
 npm install
 ```
 
-Create a `.env` file inside the `frontend` directory:
+Create `frontend/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 VITE_CLOUDINARY_CLOUD_NAME=your_cloud_name
-VITE_CLOUDINARY_UPLOAD_PRESET=your_unsigned_preset
+VITE_CLOUDINARY_UPLOAD_PRESET=your_upload_preset
 ```
 
 Start the frontend:
@@ -309,119 +191,34 @@ Start the frontend:
 npm run dev
 ```
 
-The frontend runs at:
+The application will be available at `http://localhost:5173`.
 
-```text
-http://localhost:5173
-```
+## API Overview
 
-### 4. Production Build
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/signup` | Register a user |
+| POST | `/api/auth/login` | Authenticate |
+| GET | `/api/auth/me` | Get authenticated user |
+| PUT | `/api/auth/profile` | Update profile |
+| GET | `/api/auth/check-username/:username` | Check username availability |
+| GET | `/api/posts` | Get paginated feed |
+| POST | `/api/posts` | Create a post |
+| GET | `/api/posts/:id` | Get post details |
+| POST | `/api/posts/:id/like` | Toggle like |
+| POST | `/api/posts/:id/vote` | Vote on a poll |
+| POST | `/api/posts/:id/comments` | Add comment or reply |
+| GET | `/api/posts/search?q=` | Search users and posts |
 
-```bash
-cd frontend
+## Future Improvements
 
-npm run build
-```
-
-The production build is generated inside the `dist` directory.
-
-## Project Structure
-
-```text
-3w-social-app/
-│
-├── backend/
-│   ├── middleware/
-│   │   └── authMiddleware.js
-│   │
-│   ├── models/
-│   │   ├── User.js
-│   │   └── Post.js
-│   │
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   └── postRoutes.js
-│   │
-│   ├── server.js
-│   └── package.json
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── PostCard.jsx
-│   │   │   ├── CreatePost.jsx
-│   │   │   ├── CommentSection.jsx
-│   │   │   └── SearchBar.jsx
-│   │   │
-│   │   ├── pages/
-│   │   │   ├── Home.jsx
-│   │   │   ├── Login.jsx
-│   │   │   ├── Signup.jsx
-│   │   │   └── PostDetail.jsx
-│   │   │
-│   │   ├── services/
-│   │   │   ├── api.js
-│   │   │   └── upload.js
-│   │   │
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   │
-│   └── package.json
-│
-└── README.md
-```
-
-## Engineering Decisions
-
-### 1. Flat Comment Storage
-
-Replies are stored using a `parentId` instead of deeply nested documents.
-
-The frontend reconstructs the comment tree using a Map-based approach, allowing efficient tree construction and recursive rendering.
-
-### 2. Poll Vote Enforcement
-
-Before a user casts a vote, they are removed from all poll options and then added to their selected option.
-
-This prevents multiple active votes from the same user.
-
-### 3. Denormalized Author Data
-
-Author names and avatars are stored alongside posts and comments.
-
-This avoids additional database lookups when rendering the feed. Profile updates trigger cascade updates to maintain consistency.
-
-### 4. Debounced Search
-
-Search requests are delayed until the user stops typing for 300ms.
-
-This reduces unnecessary API requests and improves responsiveness.
-
-Stale-response protection prevents older requests from overwriting newer results.
-
-### 5. Direct Cloudinary Uploads
-
-Images are uploaded directly from the browser to Cloudinary using an unsigned upload preset.
-
-This eliminates the need for a backend upload handler.
-
-### 6. JWT Authentication
-
-Authentication is stateless.
-
-An Axios interceptor automatically attaches the JWT to requests, while a response interceptor handles unauthorized responses and logout.
-
-## Roadmap
-
-- [ ] Extract route handlers into controllers
-- [ ] Add signed Cloudinary uploads
-- [ ] Add unit and integration tests using Jest and Supertest
-- [ ] Improve production deployment configuration
-- [ ] Restrict CORS to trusted frontend origins
-- [ ] Add real-time updates using WebSockets
-- [ ] Implement refresh tokens
-- [ ] Add authentication rate limiting
+- Automated unit and integration testing
+- Controller and service layer separation
+- Rate limiting for authentication endpoints
+- Signed image uploads
+- Refresh-token authentication
+- Real-time interactions using WebSockets
+- Improved production security and configuration
 
 ## Author
 
@@ -431,4 +228,4 @@ An Axios interceptor automatically attaches the JWT to requests, while a respons
 
 ---
 
-Built as a personal full-stack project to explore social feed architecture, nested data structures, authentication, and REST API design.
+Built to explore full-stack development, REST API design, authentication, database modeling, and interactive application architecture.
